@@ -17,9 +17,11 @@ export default function CharacterCard(props: Props) {
         <ConditionalLink active={props.hasLink} href={`/c/${props.character.id}`}>
             <Card isPressable={props.hasLink} className={`h-full w-[300px] ${props.fullWidth && "w-full"} `}>
                 <CardBody className="flex flex-row gap-4">
+                    
                     <div>
                         <Image height={100} width={100} src={props.character.image_link} alt={props.character.name} />
                     </div>
+
                     <div className="flex flex-col justify-between">
                         <div className="flex flex-col">
                             <div className="flex flex-col">
