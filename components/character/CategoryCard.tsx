@@ -1,18 +1,16 @@
+"use client";
+
 import { Category } from "@/types/db"
 import { Card, CardBody } from "@nextui-org/card"
 
-
 type Props = {
-    category?: Category,
+    data?: Category | null,
     isButton?: boolean,
     onClick?: () => void,
     isSelected?: boolean
 }
 
 export default function CategoryCard(props: Props) {
-
-    if(!props.category) return <></>
-
     return (
         <>
         <Card 
@@ -25,7 +23,7 @@ export default function CategoryCard(props: Props) {
             `}
             >
             <CardBody className="p-0 w-full min-w-max h-full flex flex-row items-center justify-center">
-                {props.category.title}
+                {props.data?.title}
             </CardBody>
         </Card>
         </>
