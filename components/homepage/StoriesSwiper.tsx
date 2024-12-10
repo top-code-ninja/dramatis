@@ -4,9 +4,13 @@ import { LoadMoreProps } from "@/types/client";
 import { Story } from "@/types/db";
 import InfiniteSwiperLoader from "../InfiniteSwiperLoder";
 import StoryCard from "../story/StoryCard";
-import { getStories } from "@/functions/db/stories";
 
-export default async function StoriesSwiper() {
+type Props = {
+    loader: (props: LoadMoreProps) => Promise<Story[]>;
+    rows?: number; 
+}
+
+export default async function StoriesSwiper(props: Props) {
         
     const defaultLoad: LoadMoreProps = {
         cursor: 0,
@@ -16,7 +20,7 @@ export default async function StoriesSwiper() {
     let stories: Story[] = [];
     
     try {
-        stories = await getStories(defaultLoad);
+        stories = await props.loader(defaultLoad);
     } catch (e) {
         console.error(e);
         return (
@@ -29,7 +33,7 @@ export default async function StoriesSwiper() {
     return (
         <>
         <InfiniteSwiperLoader 
-            loadMore={getStories} 
+            loadMore={props.loader} 
             limit={15} 
             rows={2}
             initialData={stories} 
