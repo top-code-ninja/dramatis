@@ -1,10 +1,4 @@
-# Charachat
-
-[Reddit r/charachat](https://www.reddit.com/r/Charachat)
-
-[Discord](https://discord.gg/2HqqwcwGCy)
-
-[Website](https://charachat.app)
+# Dramatis
 
 Lets you create a character or use a pre-made one and chat with them. The character will respond to you based on their personality and remember things you've said to them. This lets you have a dynamic and personal conversation with a character.
 
